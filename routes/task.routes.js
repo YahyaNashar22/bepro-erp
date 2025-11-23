@@ -1,11 +1,11 @@
 import express from "express";
-import { createClient, deleteClient, editClient, getAllClients } from "../controllers/client.controller.js";
+import { createTask, deleteTask, editTask, getAllTasks } from "../controllers/task.controller.js";
 
 const taskRouter = express.Router();
 
-taskRouter.post("/create", createClient);
-taskRouter.post("/all", getAllClients);
-taskRouter.patch("/edit", editClient);
-taskRouter.delete("/delete", deleteClient);
+taskRouter.post("/create", createTask);
+taskRouter.post("/all", getAllTasks);
+taskRouter.patch("/edit", editTask);
+taskRouter.delete("/delete", deleteTask);
 
 export default taskRouter;

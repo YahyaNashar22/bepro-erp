@@ -177,3 +177,30 @@ export const deleteProjectFile = async (req, res) => {
         });
     }
 };
+
+export const getProjectById = async (req, res) => {
+    try {
+        const { projectId } = req.body;
+
+        if (!projectId) {
+            return res.status(400).json({ message: "projectId is required" });
+        }
+
+        const project = await Project.findById(projectId);
+        if (!project) {
+            return res.status(404).json({ message: "Project not found" });
+        }
+
+        return res.status(200).json({
+            message: "project fetched successfully",
+            payload: project
+        });
+
+    } catch (error) {
+        console.error("Error fetching project:", error.message);
+        return res.status(500).json({
+            message: "Server error",
+            error: error.message
+        });
+    }
+};

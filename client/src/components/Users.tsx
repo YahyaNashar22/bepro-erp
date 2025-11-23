@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import api from "../utils/axiosInstance";
 import type { IUser } from "../interfaces/IUser";
+import Loading from "./Loading";
 
 const Users = () => {
   const [loading, setLoading] = useState(true);
@@ -32,7 +33,7 @@ const Users = () => {
     handleFetch();
   }, []);
 
-  if (loading) return <p>Loading...</p>;
+  if (loading) return <Loading />;
 
   return (
     <div className="p-4">

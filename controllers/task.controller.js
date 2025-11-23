@@ -21,9 +21,12 @@ export const createTask = async (req, res) => {
 
 
 export const getAllTasks = async (req, res) => {
+    const { project_id } = req.body;
+    const query = {};
+    if (project_id) query.project_id;
     try {
 
-        const tasks = await Task.find().sort({ createdAt: -1 });
+        const tasks = await Task.find(query).populate(['project_id', 'assignee']).sort({ createdAt: -1 });
         return res.status(200).json({ message: "fetched successfully", payload: tasks });
 
     } catch (error) {

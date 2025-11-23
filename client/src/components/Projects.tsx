@@ -2,12 +2,11 @@ import { useEffect, useState } from "react";
 import api from "../utils/axiosInstance";
 import type { IProject } from "../interfaces/IProject";
 import { useAuth } from "../context/AuthContext";
+import Loading from "./Loading";
+import { useNavigate } from "react-router";
 
-const Projects = ({
-  handleProjectSelection,
-}: {
-  handleProjectSelection: (s: string) => void;
-}) => {
+const Projects = () => {
+  const navigate = useNavigate();
   const { user } = useAuth();
   const [loading, setLoading] = useState(true);
   const [projects, setProjects] = useState<IProject[]>([]);
@@ -38,7 +37,7 @@ const Projects = ({
     handleFetch();
   }, []);
 
-  if (loading) return <p>Loading...</p>;
+  if (loading) return <Loading />;
 
   return (
     <div className="p-4">
@@ -52,7 +51,7 @@ const Projects = ({
             <li
               key={project._id}
               className="p-4 border border-gray-700 rounded-lg bg-[#1a1a1a]"
-              onClick={() => handleProjectSelection(project._id)}
+              onClick={() => navigate("/projects/" + project._id)}
             >
               <div className="flex justify-between items-center mb-2">
                 <div>

@@ -2,9 +2,11 @@ import { useEffect } from "react";
 import { useAuth } from "../../context/AuthContext";
 import type { IProject } from "../../interfaces/IProject";
 import { socket } from "../../utils/socket";
+import { useNavigate } from "react-router";
 
-const SidePanel = ({ onChangeView }: { onChangeView: (s: string) => void }) => {
+const SidePanel = () => {
   const { user, logout } = useAuth();
+  const navigate = useNavigate();
 
   const isAuthorized = () => user?.role === "admin";
 
@@ -39,7 +41,7 @@ const SidePanel = ({ onChangeView }: { onChangeView: (s: string) => void }) => {
         {isAuthorized() && (
           <button
             className=" text-white py-2 rounded-lg text-left"
-            onClick={() => onChangeView("create_project")}
+            onClick={() => navigate("create-project")}
           >
             Create Project
           </button>
@@ -48,7 +50,7 @@ const SidePanel = ({ onChangeView }: { onChangeView: (s: string) => void }) => {
         {isAuthorized() && (
           <button
             className=" text-white py-2 rounded-lg text-left"
-            onClick={() => onChangeView("create_user")}
+            onClick={() => navigate("create-user")}
           >
             Create User
           </button>
@@ -57,7 +59,7 @@ const SidePanel = ({ onChangeView }: { onChangeView: (s: string) => void }) => {
         {isAuthorized() && (
           <button
             className=" text-white py-2 rounded-lg text-left"
-            onClick={() => onChangeView("create_client")}
+            onClick={() => navigate("create-client")}
           >
             Create Client
           </button>
@@ -68,7 +70,7 @@ const SidePanel = ({ onChangeView }: { onChangeView: (s: string) => void }) => {
         {isAuthorized() && (
           <button
             className=" text-white py-2 rounded-lg text-left"
-            onClick={() => onChangeView("view_users")}
+            onClick={() => navigate("view-users")}
           >
             View Users
           </button>
@@ -77,7 +79,7 @@ const SidePanel = ({ onChangeView }: { onChangeView: (s: string) => void }) => {
         {isAuthorized() && (
           <button
             className=" text-white py-2 rounded-lg text-left"
-            onClick={() => onChangeView("view_clients")}
+            onClick={() => navigate("view-clients")}
           >
             View Clients
           </button>
@@ -85,7 +87,7 @@ const SidePanel = ({ onChangeView }: { onChangeView: (s: string) => void }) => {
 
         <button
           className=" text-white py-2 rounded-lg text-left"
-          onClick={() => onChangeView("view_projects")}
+          onClick={() => navigate("view-projects")}
         >
           View Projects
         </button>
