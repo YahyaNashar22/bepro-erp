@@ -66,25 +66,18 @@ export const editClient = async (req, res) => {
 
 export const deleteClient = async (req, res) => {
     try {
-        const { userId, clientId } = req.body;
+        const { clientId } = req.params;
 
-        const user = await User.findById(userId);
         const client = await Client.findById(clientId);
 
-        if (!user) return res.status(404).json({ message: "user does not exist" });
         if (!client) return res.status(404).json({ message: "client does not exist" });
 
-        if (user.role === "admin") {
 
-            const deletedClient = await Client.findByIdAndDelete(clientId);
+        const deletedClient = await Client.findByIdAndDelete(clientId);
 
-            io.emit("client_deleted", deletedClient);
+        io.emit("client_deleted", deletedClient);
 
-            return res.status(200).json({ message: "deleted successfully", payload: deletedClient });
-        } else {
-
-            return res.status(401).json({ message: "Not Authorized" });
-        }
+        return res.status(200).json({ message: "deleted successfully", payload: deletedClient });
 
     } catch (error) {
         console.error(error.message);

@@ -2,10 +2,15 @@ import { useEffect, useState } from "react";
 import api from "../utils/axiosInstance";
 import type { IClient } from "../interfaces/IClient";
 import Loading from "./Loading";
+import ClientDetailsModal from "./ClientDetailsModal";
+import ClientEditModal from "./ClientEditModal";
 
 const Clients = () => {
   const [loading, setLoading] = useState(true);
   const [clients, setClients] = useState<IClient[]>([]);
+  const [clientDetailsModal, setClientDetailsModal] = useState<boolean>(false);
+  const [clientEditModal, setClientEditModal] = useState<boolean>(false);
+  const [selectedClient, setSelectedClient] = useState<IClient | null>(null);
 
   const handleFetch = async () => {
     try {
@@ -22,7 +27,7 @@ const Clients = () => {
     if (!confirm("Delete this client?")) return;
 
     try {
-      await api.delete(`/client/${id}`);
+      await api.delete(`/client/delete/${id}`);
       setClients((prev) => prev.filter((c) => c._id !== id));
     } catch (error) {
       console.error(error);
@@ -32,6 +37,27 @@ const Clients = () => {
   useEffect(() => {
     handleFetch();
   }, []);
+
+  const openDetailsModal = (client: IClient) => {
+    setSelectedClient(client);
+    setClientDetailsModal(true);
+  };
+
+  const closeDetailsModal = () => {
+    setSelectedClient(null);
+    setClientDetailsModal(false);
+  };
+
+  const openEditModal = (client: IClient) => {
+    setSelectedClient(client);
+    setClientEditModal(true);
+  };
+
+  const closeEditModal = () => {
+    setSelectedClient(null);
+    setClientEditModal(false);
+    handleFetch();
+  };
 
   if (loading) return <Loading />;
 
@@ -51,24 +77,19 @@ const Clients = () => {
               <div className="flex justify-between items-center mb-2">
                 <div>
                   <p className="text-lg font-medium">{client.name}</p>
-                  <p className="text-sm text-gray-400">{client.company_name}</p>
+                  <p className="text-sm text-gray-400! italic">{client.company_name}</p>
+                  <p className="text-sm text-gray-400!">{client.phone}</p>
                 </div>
               </div>
 
+              <hr className="w-full border-white/10 mt-10 mb-6" />
+
               <div className="flex gap-3 mt-3">
-                <button
-                  className="bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded"
-                  onClick={() => alert(`Show details for ${client._id}`)}
-                >
+                <button onClick={() => openDetailsModal(client)}>
                   Details
                 </button>
 
-                <button
-                  className="bg-green-600 hover:bg-green-700 text-white px-3 py-1 rounded"
-                  onClick={() => alert(`Edit client ${client._id}`)}
-                >
-                  Edit
-                </button>
+                <button onClick={() => openEditModal(client)}>Edit</button>
 
                 <button
                   className="bg-red-600 hover:bg-red-700 text-white px-3 py-1 rounded"
@@ -80,6 +101,15 @@ const Clients = () => {
             </li>
           ))}
         </ul>
+      )}
+      {clientDetailsModal && (
+        <ClientDetailsModal
+          client={selectedClient!}
+          onClose={closeDetailsModal}
+        />
+      )}
+      {clientEditModal && (
+        <ClientEditModal client={selectedClient!} onClose={closeEditModal} />
       )}
     </div>
   );

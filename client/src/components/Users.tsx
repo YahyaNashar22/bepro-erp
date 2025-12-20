@@ -6,6 +6,8 @@ import Loading from "./Loading";
 import UserDetailsModal from "./UserDetailsModal";
 import UserEditModal from "./userEditModal";
 
+// TODO: add reset password for already signed in user
+
 const Users = () => {
   const [loading, setLoading] = useState(true);
   const [users, setUsers] = useState<IUser[]>([]);
