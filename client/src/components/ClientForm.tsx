@@ -15,7 +15,18 @@ const ClientForm = () => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
   const handleSubmission = async () => {
+    if (
+      !formData.name ||
+      !formData.phone ||
+      !formData.address ||
+      !formData.email
+    ) {
+      alert("Please make sure you provide name, phone, address and email!");
+      return;
+    }
+
     setSubmitting(true);
+
     try {
       const res = await api.post("/client/create", formData);
       if (res.status === 201) alert("Client Created!");
@@ -33,6 +44,7 @@ const ClientForm = () => {
         <input
           type="text"
           name="name"
+          required
           placeholder="Client Name"
           value={formData.name}
           onChange={handleChange}
@@ -42,6 +54,7 @@ const ClientForm = () => {
         <input
           type="text"
           name="phone"
+          required
           placeholder="Phone Number"
           value={formData.phone}
           onChange={handleChange}
@@ -51,6 +64,7 @@ const ClientForm = () => {
         <input
           type="text"
           name="address"
+          required
           placeholder="Address"
           value={formData.address}
           onChange={handleChange}
@@ -60,6 +74,7 @@ const ClientForm = () => {
         <input
           type="email"
           name="email"
+          required
           placeholder="Email Address"
           value={formData.email}
           onChange={handleChange}

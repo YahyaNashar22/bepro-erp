@@ -108,6 +108,11 @@ const ProjectForm = () => {
   };
 
   const handleSubmission = async () => {
+    if (!formData.name || !formData.responsible || !formData.client_id) {
+      alert("please at least provide name, responsible and client");
+      return;
+    }
+
     setSubmitting(true);
     try {
       const res = await api.post("/project/create", formData);
@@ -128,6 +133,7 @@ const ProjectForm = () => {
         <input
           type="text"
           name="name"
+          required
           placeholder="Project Name"
           value={formData.name}
           onChange={handleChange}
@@ -137,6 +143,7 @@ const ProjectForm = () => {
         {/* Select Client */}
         <select
           name="client_id"
+          required
           value={formData.client_id}
           onChange={handleChange}
           className="bg-[#1a1a1a] border border-gray-700 p-2 rounded-md"
@@ -152,6 +159,7 @@ const ProjectForm = () => {
         {/* Select User */}
         <select
           name="responsible"
+          required
           value={formData.responsible}
           onChange={handleChange}
           className="bg-[#1a1a1a] border border-gray-700 p-2 rounded-md"

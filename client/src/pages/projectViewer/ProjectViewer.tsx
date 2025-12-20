@@ -4,6 +4,8 @@ import type { IProject } from "../../interfaces/IProject";
 import type { ITask } from "../../interfaces/ITask";
 import Loading from "../../components/Loading";
 import { useParams } from "react-router";
+import TaskCreateModal from "../../components/TaskCreateModal";
+import Task from "../../components/Task";
 
 const ProjectViewer = () => {
   const { projectId } = useParams<{ projectId: string }>();
@@ -152,22 +154,7 @@ const ProjectViewer = () => {
               <div className="font-semibold text-blue-600 text-lg">{date}</div>
 
               {tasks.map((task) => (
-                <div
-                  key={task._id}
-                  className="bg-white p-4 rounded-xl shadow ml-2"
-                >
-                  <h3 className="font-medium text-lg">{task.name}</h3>
-
-                  {task.description && (
-                    <p className="text-gray-600 mt-1">{task.description}</p>
-                  )}
-
-                  {task.deadline && (
-                    <p className="text-sm mt-2 text-gray-400">
-                      Due: {new Date(task.deadline).toLocaleString()}
-                    </p>
-                  )}
-                </div>
+                <Task task={task} />
               ))}
             </div>
           ))}
@@ -176,64 +163,12 @@ const ProjectViewer = () => {
 
       {/* ------------ CREATE MODAL ------------ */}
       {openModal && (
-        <div className="fixed inset-0 bg-black/40 flex items-center justify-center">
-          <div className="bg-white w-[400px] p-6 rounded-xl space-y-4">
-            <h2 className="text-lg font-semibold">Create Task</h2>
-
-            <input
-              placeholder="Task name"
-              className="border w-full px-3 py-2 rounded"
-              value={taskForm.name}
-              onChange={(e) =>
-                setTaskForm({ ...taskForm, name: e.target.value })
-              }
-            />
-
-            <textarea
-              placeholder="Description"
-              className="border w-full px-3 py-2 rounded"
-              value={taskForm.description}
-              onChange={(e) =>
-                setTaskForm({ ...taskForm, description: e.target.value })
-              }
-            />
-
-            <input
-              type="datetime-local"
-              className="border w-full px-3 py-2 rounded"
-              value={taskForm.deadline}
-              onChange={(e) =>
-                setTaskForm({ ...taskForm, deadline: e.target.value })
-              }
-            />
-
-            <input
-              type="number"
-              placeholder="Price"
-              className="border w-full px-3 py-2 rounded"
-              value={taskForm.price}
-              onChange={(e) =>
-                setTaskForm({ ...taskForm, price: e.target.value })
-              }
-            />
-
-            <div className="flex justify-end gap-3">
-              <button
-                onClick={() => setOpenModal(false)}
-                className="px-4 py-2 rounded border"
-              >
-                Cancel
-              </button>
-
-              <button
-                onClick={handleCreateTask}
-                className="px-4 py-2 rounded bg-blue-600 text-white"
-              >
-                Create
-              </button>
-            </div>
-          </div>
-        </div>
+        <TaskCreateModal
+          taskForm={taskForm}
+          setTaskForm={setTaskForm}
+          setOpenModal={setOpenModal}
+          handleCreateTask={handleCreateTask}
+        />
       )}
     </div>
   );

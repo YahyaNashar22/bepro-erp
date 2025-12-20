@@ -179,3 +179,47 @@ export const changePassword = async (req, res) => {
         })
     }
 }
+
+export const editUser = async (req, res) => {
+    try {
+        const { userId, username, email, phone, role } = req.body;
+
+        const user = await User.findById(userId);
+        if (!user) return res.status(404).json({ message: "user account not found" });
+
+        const updatedUser = await User.findByIdAndUpdate(userId, { $set: { username, email, phone, role } }, { new: true, runValidators: true });
+
+        return res.status(200).json({
+            message: "user password changed",
+            payload: updatedUser
+        })
+
+    } catch (error) {
+        return res.status(500).json({
+            message: `problem updating user: ${error.message}`,
+            error: error
+        })
+    }
+}
+
+
+export const deleteUser = async (req, res) => {
+    try {
+        const { id } = req.params;
+
+        const user = await User.findByIdAndDelete(id);
+        if (!user) return res.status(404).json({ message: "user account not found" });
+
+
+        return res.status(200).json({
+            message: "user deleted",
+            payload: user
+        })
+
+    } catch (error) {
+        return res.status(500).json({
+            message: `problem deleting user: ${error.message}`,
+            error: error
+        })
+    }
+}

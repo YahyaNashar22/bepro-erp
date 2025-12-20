@@ -19,7 +19,13 @@ const UserForm = () => {
   };
 
   const handleSubmission = async () => {
+    if (!formData.username || !formData.password) {
+      alert("Please make sure you provide a username and password!");
+      return;
+    }
+
     setSubmitting(true);
+
     try {
       const res = await api.post("/user/create", formData);
       if (res.status === 201) alert("User Created!");

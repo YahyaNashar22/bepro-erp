@@ -7,7 +7,7 @@ export interface ITask {
   description: string;
   assignee: IUser;
   project_id: IProject;
-  deadline: Date;
+  deadline: Date | null;
   files: string[];
   price: string;
 }
