@@ -20,7 +20,7 @@ const projectSchema = new Schema(
         files: [{ type: String, required: false }],
         currency: { type: String, required: true, enum: CurrencyEnum, default: "USD" },
         responsible: { type: Schema.Types.ObjectId, ref: "User", required: true },
-        client_id: [{ type: Schema.Types.ObjectId, ref: "Client", required: true }]
+        client_id: { type: Schema.Types.ObjectId, ref: "Client", required: true }
     },
     {
         timestamps: true

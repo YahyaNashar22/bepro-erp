@@ -75,7 +75,7 @@ const Clients = () => {
               className="p-4 border border-gray-700 rounded-lg bg-[#1a1a1a]"
             >
               <div className="flex justify-between items-center mb-2">
-                <div>
+                <div className="flex flex-col gap-2">
                   <p className="text-lg font-medium">{client.name}</p>
                   <p className="text-sm text-gray-400! italic">{client.company_name}</p>
                   <p className="text-sm text-gray-400!">{client.phone}</p>

@@ -99,6 +99,9 @@ export const deleteProject = async (req, res) => {
             // 3. Get tasks belonging to this project (to delete their files)
             const tasks = await Task.find({ project_id: projectId });
 
+            const taskIds = tasks.map(t => t._id);
+
+
             // 4. Extract all file paths from tasks
             const taskFiles = tasks
                 .filter(t => Array.isArray(t.files))

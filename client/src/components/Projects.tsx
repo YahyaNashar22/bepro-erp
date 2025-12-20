@@ -4,12 +4,15 @@ import type { IProject } from "../interfaces/IProject";
 import { useAuth } from "../context/AuthContext";
 import Loading from "./Loading";
 import { useNavigate } from "react-router";
+import ProjectEditModal from "./ProjectEditModal";
 
 const Projects = () => {
   const navigate = useNavigate();
   const { user } = useAuth();
   const [loading, setLoading] = useState(true);
   const [projects, setProjects] = useState<IProject[]>([]);
+  const [projectEditModal, setProjectEditModal] = useState<boolean>(false);
+  const [selectedProject, setSelectedProject] = useState<IProject | null>(null);
 
   const handleFetch = async () => {
     try {
@@ -26,7 +29,10 @@ const Projects = () => {
     if (!confirm("Delete this project?")) return;
 
     try {
-      await api.delete(`/project/${id}`);
+      await api.post(`/project/delete`, {
+        userId: user?._id,
+        projectId: id,
+      });
       setProjects((prev) => prev.filter((p) => p._id !== id));
     } catch (error) {
       console.error(error);
@@ -36,6 +42,17 @@ const Projects = () => {
   useEffect(() => {
     handleFetch();
   }, []);
+
+  const openEditModal = (project: IProject) => {
+    setSelectedProject(project);
+    setProjectEditModal(true);
+  };
+
+  const closeEditModal = () => {
+    setSelectedProject(null);
+    setProjectEditModal(false);
+    handleFetch();
+  };
 
   if (loading) return <Loading />;
 
@@ -51,11 +68,10 @@ const Projects = () => {
             <li
               key={project._id}
               className="p-4 border border-gray-700 rounded-lg bg-[#1a1a1a]"
-              onClick={() => navigate("/projects/" + project._id)}
             >
               <div className="flex justify-between items-center mb-2">
-                <div>
-                  <p className="text-lg font-medium">{project.name}</p>
+                <div className="flex flex-col gap-2">
+                  <p className="text-2xl! font-medium">{project.name}</p>
 
                   <p className="text-sm text-gray-400">
                     Status: {project.status}
@@ -72,27 +88,19 @@ const Projects = () => {
                   </p>
 
                   <p className="text-sm text-gray-400">
-                    Clients:{" "}
-                    {project.client_id?.map((n) => n.name).join(", ") ||
-                      "Unknown"}
+                    Client: {project.client_id?.name || "Unknown"}
                   </p>
                 </div>
               </div>
 
+              <hr className="w-full border-white/10 mt-10 mb-6" />
+
               <div className="flex gap-3 mt-3">
-                <button
-                  className="bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded"
-                  onClick={() => alert(`Show details for ${project._id}`)}
-                >
+                <button onClick={() => navigate("/projects/" + project._id)}>
                   Details
                 </button>
 
-                <button
-                  className="bg-green-600 hover:bg-green-700 text-white px-3 py-1 rounded"
-                  onClick={() => alert(`Edit project ${project._id}`)}
-                >
-                  Edit
-                </button>
+                <button onClick={() => openEditModal(project)}>Edit</button>
 
                 <button
                   className="bg-red-600 hover:bg-red-700 text-white px-3 py-1 rounded"
@@ -104,6 +112,9 @@ const Projects = () => {
             </li>
           ))}
         </ul>
+      )}
+      {projectEditModal && (
+        <ProjectEditModal project={selectedProject!} onClose={closeEditModal} />
       )}
     </div>
   );

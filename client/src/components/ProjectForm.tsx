@@ -16,11 +16,10 @@ const ProjectForm = () => {
     status: "new",
     type: "lead",
     source: "not selected",
-    budget: "",
+    source_info: "",
     currency: "USD",
     quotation_file: "",
     image: "",
-    notes: "",
   });
 
   const [submitting, setSubmitting] = useState<boolean>(false);
@@ -263,12 +262,13 @@ const ProjectForm = () => {
           ))}
         </select>
 
-        {/* Budget */}
+        {/* Source Info */}
         <input
-          type="number"
-          name="budget"
-          placeholder="Budget Amount"
-          value={formData.budget}
+          type="text"
+          name="source_info"
+          required
+          placeholder="Source Info"
+          value={formData.source_info}
           onChange={handleChange}
           className="bg-[#1a1a1a] border border-gray-700 p-2 rounded-md"
         />
@@ -353,15 +353,6 @@ const ProjectForm = () => {
             </p>
           )}
         </div>
-
-        {/* Notes */}
-        <textarea
-          name="notes"
-          placeholder="Notes"
-          value={formData.notes}
-          onChange={handleChange}
-          className="bg-[#1a1a1a] border border-gray-700 p-2 rounded-md h-24"
-        />
 
         <button
           disabled={submitting}
