@@ -25,3 +25,17 @@ export const STATUS_STYLES: Record<
     badge: "text-red-500!",
   },
 };
+
+export const PROJECT_STATUS_STYLES: Record<string, string> = {
+  contacted: "text-blue-500!",
+  quoted: "text-indigo-500!",
+  approved: "text-green-500!",
+  declined: "text-red-500!",
+  new: "text-gray-500!",
+  qualified: "text-teal-500!",
+  converted: "text-purple-500!",
+  lost: "text-red-700!",
+  closed: "text-gray-700!",
+  pending: "text-yellow-500!",
+  "awaiting payment": "text-orange-500!",
+};

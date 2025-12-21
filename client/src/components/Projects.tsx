@@ -6,6 +6,7 @@ import Loading from "./Loading";
 import { useNavigate } from "react-router";
 import ProjectEditModal from "./ProjectEditModal";
 import { AxiosError } from "axios";
+import { PROJECT_STATUS_STYLES } from "../utils/constants";
 
 const Projects = () => {
   const navigate = useNavigate();
@@ -80,7 +81,11 @@ const Projects = () => {
                 <div className="flex flex-col gap-2">
                   <p className="text-2xl! font-medium">{project.name}</p>
 
-                  <p className="text-sm text-gray-400">
+                  <p
+                    className={`text-sm ${
+                      PROJECT_STATUS_STYLES[project.status]
+                    }`}
+                  >
                     Status: {project.status}
                   </p>
 
