@@ -4,6 +4,8 @@ import { Server } from "socket.io";
 import cors from "cors";
 import cookieParser from "cookie-parser";
 import "dotenv/config";
+import path from "path";
+import { fileURLToPath } from 'url';
 
 import databaseConnection from "./db/dbConnection.js";
 
@@ -13,6 +15,11 @@ import projectRouter from "./routes/project.routes.js";
 import clientRouter from "./routes/client.routes.js";
 import taskRouter from "./routes/task.routes.js";
 import commentRouter from "./routes/comment.routes.js";
+
+
+// Get __dirname equivalent in ES modules
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 const app = express();
 const server = http.createServer(app);
@@ -60,6 +67,14 @@ export default function socketHandler(io) {
         socket.on("disconnect", () => { });
     });
 }
+
+// Serve static files from the React app
+app.use(express.static(path.join(__dirname, 'client', 'dist')));
+
+// Handle React routing, return all requests to React app
+app.get('*', (req, res) => {
+    res.sendFile(path.join(__dirname, 'client', 'dist', 'index.html'));
+});
 
 server.listen(port, () => {
     console.log("listening on port", port);
