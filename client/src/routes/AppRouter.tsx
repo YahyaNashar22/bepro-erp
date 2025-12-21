@@ -13,6 +13,8 @@ const AppRouter = () => {
   const NotFound = lazy(() => import("../pages/notFound/NotFound"));
   const Unauthorized = lazy(() => import("../pages/unauthorized/Unauthorized"));
 
+  const ChangePassword = lazy(() => import("../components/ChangePassword"));
+
   const ProjectForm = lazy(() => import("../components/ProjectForm"));
   const ClientForm = lazy(() => import("../components/ClientForm"));
   const UserForm = lazy(() => import("../components/UserForm"));
@@ -48,6 +50,7 @@ const AppRouter = () => {
             />
 
             {/* Views */}
+            <Route path="change-password" element={<ChangePassword />} />
             <Route path="create-project" element={<ProjectForm />} />
             <Route path="create-user" element={<UserForm />} />
             <Route path="create-client" element={<ClientForm />} />

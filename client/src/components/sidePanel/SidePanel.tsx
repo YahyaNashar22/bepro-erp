@@ -35,6 +35,12 @@ const SidePanel = () => {
       <hr className="border-0 h-px bg-linear-to-r from-white/0 via-white/40 to-white/0 mb-5" />
 
       <div className="flex flex-col gap-3 mb-6">
+        <button
+          className=" text-white py-2 rounded-lg text-left"
+          onClick={() => navigate("change-password")}
+        >
+          Change Password
+        </button>
         {isAuthorized() && (
           <button
             className=" text-white py-2 rounded-lg text-left"
