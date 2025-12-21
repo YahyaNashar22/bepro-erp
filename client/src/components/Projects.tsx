@@ -47,7 +47,7 @@ const Projects = () => {
   }, []);
 
   const openEditModal = (project: IProject) => {
-    if (project.responsible._id !== user?._id || user.role !== "admin") {
+    if (project.responsible._id !== user?._id && user?.role !== "admin") {
       alert("only project responsible or admin can edit!");
       return;
     }

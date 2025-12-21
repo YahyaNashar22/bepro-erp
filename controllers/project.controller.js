@@ -46,14 +46,16 @@ export const editProject = async (req, res) => {
         if (!user) return res.status(404).json({ message: "user does not exist" });
         if (!project) return res.status(404).json({ message: "project does not exist" });
 
-        if (user.role === "admin") {
+        if (user.role === "admin" || project.responsible._id.equals(user._id)) {
             // delete previous quotation file
             if (quotation) {
                 deleteFile(project.quotation);
             }
             const editedProject = await Project.findByIdAndUpdate(projectId, { name, description, type, source, source_info, status, quotation, price, files, currency, responsible, client_id }, { new: true });
 
-            io.emit("project_updated", editedProject);
+            io.to(projectId).emit("project_updated", editedProject);
+
+            console.log(editedProject)
 
             return res.status(200).json({ message: "edited successfully", payload: editedProject });
         } else {
@@ -179,7 +181,7 @@ export const getProjectById = async (req, res) => {
             return res.status(400).json({ message: "projectId is required" });
         }
 
-        const project = await Project.findById(projectId);
+        const project = await Project.findById(projectId).populate(["responsible", "client_id"]);
         if (!project) {
             return res.status(404).json({ message: "Project not found" });
         }

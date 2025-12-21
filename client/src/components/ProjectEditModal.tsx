@@ -9,6 +9,7 @@ import type { CurrencyEnum } from "../Enums/CurrencyEnum";
 import type { IClient } from "../interfaces/IClient";
 import type { IUser } from "../interfaces/IUser";
 import { useAuth } from "../context/AuthContext";
+import { AxiosError } from "axios";
 
 const ProjectEditModal = ({
   project,
@@ -25,13 +26,13 @@ const ProjectEditModal = ({
     name: project.name,
     description: project.description,
     client_id: project.client_id,
-    responsible: project.responsible._id,
+    responsible: project.responsible,
     status: project.status,
     type: project.type,
     source: project.source,
     source_info: project.source_info,
     currency: project.currency,
-    quotation_file: project.quotation,
+    quotation: project.quotation,
   });
 
   const [submitting, setSubmitting] = useState<boolean>(false);
@@ -92,7 +93,7 @@ const ProjectEditModal = ({
 
       setFormData((prev: any) => ({
         ...prev,
-        quotation_file: res.data.payload,
+        quotation: res.data.payload,
       }));
     } catch (error) {
       console.error(error);
@@ -111,6 +112,8 @@ const ProjectEditModal = ({
       onClose();
     } catch (error) {
       console.error(error);
+      if (error instanceof AxiosError)
+        alert(error.response?.data.message)
     } finally {
       setSubmitting(false);
     }
@@ -174,7 +177,7 @@ const ProjectEditModal = ({
             <select
               name="responsible"
               required
-              value={formData.responsible}
+              value={formData.responsible._id}
               onChange={handleChange}
               className="bg-[#1a1a1a] border border-gray-700 p-2 rounded-md"
             >
@@ -365,9 +368,9 @@ const ProjectEditModal = ({
                 className="block w-full text-sm"
               />
             </label>
-            {formData.quotation_file && (
+            {formData.quotation && (
               <p className="text-green-400 text-xs mt-1">
-                Uploaded: {formData.quotation_file}
+                Uploaded: {formData.quotation}
               </p>
             )}
           </div>

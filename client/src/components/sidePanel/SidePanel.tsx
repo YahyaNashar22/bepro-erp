@@ -13,19 +13,16 @@ const SidePanel = () => {
   // socket event listeners
   useEffect(() => {
     const handleCreated = (p: IProject) => alert("Project Created: " + p.name);
-    const handleUpdated = (p: IProject) => alert("Project Updated: " + p.name);
     const handleDeleted = (p: IProject) => alert("Project Deleted: " + p.name);
     const handleFileDeleted = (p: IProject) =>
       alert("Project File Deleted: " + p.name);
 
     socket.on("project_created", handleCreated);
-    socket.on("project_updated", handleUpdated);
     socket.on("project_deleted", handleDeleted);
     socket.on("project_file_deleted", handleFileDeleted);
 
     return () => {
       socket.off("project_created", handleCreated);
-      socket.off("project_updated", handleUpdated);
       socket.off("project_deleted", handleDeleted);
       socket.off("project_file_deleted", handleFileDeleted);
     };

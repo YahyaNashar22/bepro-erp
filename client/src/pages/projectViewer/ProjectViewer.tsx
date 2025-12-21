@@ -9,6 +9,8 @@ import Task from "../../components/Task";
 import TaskEditModal from "../../components/TaskEditModal";
 import { STATUS_STYLES } from "../../utils/constants";
 import { socket } from "../../utils/socket";
+import ProjectEditModal from "../../components/ProjectEditModal";
+import { useAuth } from "../../context/AuthContext";
 
 const ProjectViewer = () => {
   const KANBAN_COLUMNS = useMemo(
@@ -19,8 +21,11 @@ const ProjectViewer = () => {
 
   const { projectId } = useParams<{ projectId: string }>();
 
+  const { user } = useAuth();
+
   const [project, setProject] = useState<IProject | null>(null);
   const [projectLoading, setProjectLoading] = useState<boolean>(true);
+  const [editProjectModal, setEditProjectModal] = useState<boolean>(false);
 
   const [tasks, setTasks] = useState<ITask[]>([]);
   const [tasksLoading, setTasksLoading] = useState<boolean>(false);
@@ -69,7 +74,7 @@ const ProjectViewer = () => {
     }
   };
 
-  const fetchProject = async () => {
+  const fetchProject = useCallback(async () => {
     setProjectLoading(true);
 
     try {
@@ -80,7 +85,7 @@ const ProjectViewer = () => {
     } finally {
       setProjectLoading(false);
     }
-  };
+  }, [projectId]);
 
   const fetchTasks = useCallback(async () => {
     setTasksLoading(true);
@@ -117,15 +122,18 @@ const ProjectViewer = () => {
     const onTaskCreated = () => fetchTasks();
     const onTaskUpdated = () => fetchTasks();
     const onTaskDeleted = () => fetchTasks();
+    const onProjectEdited = () => fetchProject();
 
     socket.on("task_created", onTaskCreated);
     socket.on("task_updated", onTaskUpdated);
     socket.on("task_deleted", onTaskDeleted);
+    socket.on("project_updated", onProjectEdited);
 
     return () => {
       socket.off("task_created", onTaskCreated);
       socket.off("task_updated", onTaskUpdated);
       socket.off("task_deleted", onTaskDeleted);
+      socket.off("project_updated", onProjectEdited);
     };
   }, [projectId]);
 
@@ -160,15 +168,46 @@ const ProjectViewer = () => {
   return (
     <div className="p-6 space-y-6">
       {/* ------------ PROJECT INFO ------------ */}
-      <div className=" rounded-xl p-5 shadow flex justify-between">
+      <div className="rounded-xl p-5 shadow flex justify-between flex-wrap-reverse">
         <div>
-          <h1 className="text-2xl font-bold">{project?.name}</h1>
+          <h1 className="text-2xl font-bold">
+            {project?.name}{" "}
+            {project?.quotation && (
+              <a
+                href={
+                  import.meta.env.VITE_BACKEND_URL + "/" + project.quotation
+                }
+                download={`Quotation-${project.name}-${project.quotation}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-sm text-blue-500 hover:text-blue-700 underline px-2 py-1 border border-blue-500 rounded-md transition"
+              >
+                Download Quotation
+              </a>
+            )}
+          </h1>
           <p className="text-gray-600 mt-1 italic">
             {project?.description || "No description"}
           </p>
         </div>
 
-        <button onClick={() => setOpenModal(true)}>+ Create Task</button>
+        <div>
+          <button onClick={() => setOpenModal(true)}>➕ Create Task</button>
+          <button
+            onClick={() => {
+              if (
+                project?.responsible._id !== user?._id &&
+                user?.role !== "admin"
+              ) {
+                alert("only project responsible or admin can edit!");
+                return;
+              }
+              setEditProjectModal(true);
+            }}
+          >
+            ✏️ Edit Project
+          </button>
+        </div>
       </div>
 
       {/* ------------ FILTER ------------ */}
@@ -236,6 +275,13 @@ const ProjectViewer = () => {
 
       {taskEditModal && (
         <TaskEditModal task={selectedTask!} onClose={closeEditModal} />
+      )}
+
+      {editProjectModal && (
+        <ProjectEditModal
+          project={project!}
+          onClose={() => setEditProjectModal(false)}
+        />
       )}
     </div>
   );
