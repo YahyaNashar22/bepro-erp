@@ -25,13 +25,13 @@ const app = express();
 const server = http.createServer(app);
 export const io = new Server(server, {
     cors: {
-        origin: ["http://localhost:5173"],
+        origin: ["http://localhost:5173", "http://184.107.168.206:3000/", "http://184.107.168.206", "https://erp.beproagency.com/", "https://erp.beproagency.com"],
         credentials: true,
     }
 },);
 
 app.use(cors({
-    origin: ["http://localhost:5173"],
+    origin: ["http://localhost:5173", "http://184.107.168.206:3000/", "http://184.107.168.206", "https://erp.beproagency.com/", "https://erp.beproagency.com"],
     credentials: true,
     optionsSuccessStatus: 200
 }));
