@@ -17,9 +17,11 @@ import commentRouter from "./routes/comment.routes.js";
 const app = express();
 const server = http.createServer(app);
 export const io = new Server(server, {
-    origin: ["http://localhost:5173"],
-    credentials: true,
-});
+    cors: {
+        origin: ["http://localhost:5173"],
+        credentials: true,
+    }
+},);
 
 app.use(cors({
     origin: ["http://localhost:5173"],
@@ -44,8 +46,24 @@ app.use("/api/v1/client", clientRouter);
 app.use("/api/v1/task", taskRouter);
 app.use("/api/v1/comment", commentRouter);
 
+export default function socketHandler(io) {
+    io.on("connection", (socket) => {
+
+        socket.on("join_project", (projectId) => {
+            socket.join(projectId);
+        });
+
+        socket.on("leave_project", (projectId) => {
+            socket.leave(projectId);
+        });
+
+        socket.on("disconnect", () => { });
+    });
+}
+
 server.listen(port, () => {
     console.log("listening on port", port);
 });
 
 databaseConnection();
+socketHandler(io);

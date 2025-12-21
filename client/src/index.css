@@ -131,10 +131,11 @@ button:focus-visible {
 label {
   display: block;
   font-weight: 500;
-  margin-bottom: 0.3em;
+  margin-bottom: 0.5em;
   color: inherit;
   display: flex;
   flex-direction: column;
+  font-size: 0.875rem;
 }
 
 input,

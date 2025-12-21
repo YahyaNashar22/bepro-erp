@@ -5,6 +5,7 @@ import { useAuth } from "../context/AuthContext";
 import Loading from "./Loading";
 import { useNavigate } from "react-router";
 import ProjectEditModal from "./ProjectEditModal";
+import { AxiosError } from "axios";
 
 const Projects = () => {
   const navigate = useNavigate();
@@ -16,7 +17,7 @@ const Projects = () => {
 
   const handleFetch = async () => {
     try {
-      const res = await api.post("/project/all", { userId: user?._id });
+      const res = await api.post("/project/all");
       setProjects(res.data.payload);
     } catch (error) {
       console.error(error);
@@ -36,6 +37,8 @@ const Projects = () => {
       setProjects((prev) => prev.filter((p) => p._id !== id));
     } catch (error) {
       console.error(error);
+      if (error instanceof AxiosError)
+        alert(error.response?.data.message ?? "could not delete");
     }
   };
 
@@ -44,6 +47,10 @@ const Projects = () => {
   }, []);
 
   const openEditModal = (project: IProject) => {
+    if (project.responsible._id !== user?._id || user.role !== "admin") {
+      alert("only project responsible or admin can edit!");
+      return;
+    }
     setSelectedProject(project);
     setProjectEditModal(true);
   };

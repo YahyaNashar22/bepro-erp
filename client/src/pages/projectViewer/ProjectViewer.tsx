@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import api from "../../utils/axiosInstance";
 import type { IProject } from "../../interfaces/IProject";
 import type { ITask } from "../../interfaces/ITask";
@@ -6,8 +6,17 @@ import Loading from "../../components/Loading";
 import { useParams } from "react-router";
 import TaskCreateModal from "../../components/TaskCreateModal";
 import Task from "../../components/Task";
+import TaskEditModal from "../../components/TaskEditModal";
+import { STATUS_STYLES } from "../../utils/constants";
+import { socket } from "../../utils/socket";
 
 const ProjectViewer = () => {
+  const KANBAN_COLUMNS = useMemo(
+    () =>
+      ["pending", "in progress", "completed", "overdue"] as ITask["status"][],
+    []
+  );
+
   const { projectId } = useParams<{ projectId: string }>();
 
   const [project, setProject] = useState<IProject | null>(null);
@@ -15,6 +24,9 @@ const ProjectViewer = () => {
 
   const [tasks, setTasks] = useState<ITask[]>([]);
   const [tasksLoading, setTasksLoading] = useState<boolean>(false);
+
+  const [taskEditModal, setTaskEditModal] = useState<boolean>(false);
+  const [selectedTask, setSelectedTask] = useState<ITask | null>(null);
 
   const [selectedDate, setSelectedDate] = useState<string>("");
 
@@ -24,7 +36,18 @@ const ProjectViewer = () => {
     description: "",
     deadline: "",
     price: "",
+    assignee: "",
   });
+
+  const openEditModal = (task: ITask) => {
+    setSelectedTask(task);
+    setTaskEditModal(true);
+  };
+
+  const closeEditModal = () => {
+    setSelectedTask(null);
+    setTaskEditModal(false);
+  };
 
   const handleCreateTask = async () => {
     try {
@@ -34,9 +57,13 @@ const ProjectViewer = () => {
       });
 
       setOpenModal(false);
-      setTaskForm({ name: "", description: "", deadline: "", price: "" });
-
-      fetchTasks();
+      setTaskForm({
+        name: "",
+        description: "",
+        deadline: "",
+        price: "",
+        assignee: "",
+      });
     } catch (error) {
       console.error(error);
     }
@@ -55,7 +82,7 @@ const ProjectViewer = () => {
     }
   };
 
-  const fetchTasks = async () => {
+  const fetchTasks = useCallback(async () => {
     setTasksLoading(true);
 
     try {
@@ -66,15 +93,41 @@ const ProjectViewer = () => {
     } finally {
       setTasksLoading(false);
     }
-  };
+  }, [projectId]);
 
   useEffect(() => {
     if (projectId) fetchProject();
   }, [projectId]);
 
   useEffect(() => {
+    if (!projectId) return;
+
+    socket.emit("join_project", projectId);
+
+    return () => {
+      socket.emit("leave_project", projectId);
+    };
+  }, [projectId]);
+
+  useEffect(() => {
     if (project?._id) fetchTasks();
   }, [project]);
+
+  useEffect(() => {
+    const onTaskCreated = () => fetchTasks();
+    const onTaskUpdated = () => fetchTasks();
+    const onTaskDeleted = () => fetchTasks();
+
+    socket.on("task_created", onTaskCreated);
+    socket.on("task_updated", onTaskUpdated);
+    socket.on("task_deleted", onTaskDeleted);
+
+    return () => {
+      socket.off("task_created", onTaskCreated);
+      socket.off("task_updated", onTaskUpdated);
+      socket.off("task_deleted", onTaskDeleted);
+    };
+  }, [projectId]);
 
   const filteredTasks = useMemo(() => {
     return tasks
@@ -91,18 +144,14 @@ const ProjectViewer = () => {
       });
   }, [tasks, selectedDate]);
 
-  const groupedTasks = useMemo(() => {
-    return filteredTasks.reduce((acc: Record<string, ITask[]>, task) => {
-      const date = task.deadline
-        ? new Date(task.deadline).toDateString()
-        : "No Deadline";
-
-      if (!acc[date]) acc[date] = [];
-      acc[date].push(task);
-
+  const kanbanTasks = useMemo(() => {
+    return KANBAN_COLUMNS.reduce((acc, status) => {
+      acc[status] = filteredTasks.filter(
+        (task) => (task.status ?? "in progress") === status
+      );
       return acc;
-    }, {});
-  }, [filteredTasks]);
+    }, {} as Record<ITask["status"], ITask[]>);
+  }, [filteredTasks, KANBAN_COLUMNS]);
 
   if (!projectId) return <p>Select a project</p>;
 
@@ -114,7 +163,7 @@ const ProjectViewer = () => {
       <div className=" rounded-xl p-5 shadow flex justify-between">
         <div>
           <h1 className="text-2xl font-bold">{project?.name}</h1>
-          <p className="text-gray-600 mt-1">
+          <p className="text-gray-600 mt-1 italic">
             {project?.description || "No description"}
           </p>
         </div>
@@ -142,20 +191,33 @@ const ProjectViewer = () => {
         )}
       </div>
 
-      {/* ------------ TASK LIST ------------ */}
+      {/* ------------ KANBAN BOARD ------------ */}
       {tasksLoading ? (
         <p>Loading tasks...</p>
-      ) : Object.keys(groupedTasks).length === 0 ? (
-        <p>No tasks found</p>
       ) : (
-        <div className="space-y-8 border-l-2 border-blue-600 pl-6">
-          {Object.entries(groupedTasks).map(([date, tasks]) => (
-            <div key={date} className="space-y-4">
-              <div className="font-semibold text-blue-600 text-lg">{date}</div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {KANBAN_COLUMNS.map((status) => (
+            <div
+              key={status}
+              className={`rounded-xl p-4 shadow-2xl border ${STATUS_STYLES[status].column}`}
+            >
+              <h3 className="font-semibold text-center mb-4 capitalize">
+                {status}
+              </h3>
 
-              {tasks.map((task) => (
-                <Task task={task} />
-              ))}
+              <div className="space-y-3">
+                {kanbanTasks[status].length === 0 ? (
+                  <p className="text-sm text-gray-400 text-center">No tasks</p>
+                ) : (
+                  kanbanTasks[status].map((task) => (
+                    <Task
+                      key={task._id}
+                      task={task}
+                      onClick={() => openEditModal(task)}
+                    />
+                  ))
+                )}
+              </div>
             </div>
           ))}
         </div>
@@ -169,6 +231,11 @@ const ProjectViewer = () => {
           setOpenModal={setOpenModal}
           handleCreateTask={handleCreateTask}
         />
+      )}
+      {/* ------------ EDIT MODAL ------------ */}
+
+      {taskEditModal && (
+        <TaskEditModal task={selectedTask!} onClose={closeEditModal} />
       )}
     </div>
   );

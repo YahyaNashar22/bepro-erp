@@ -4,7 +4,7 @@ import api from "../utils/axiosInstance";
 import type { IUser } from "../interfaces/IUser";
 import Loading from "./Loading";
 import UserDetailsModal from "./UserDetailsModal";
-import UserEditModal from "./userEditModal";
+import UserEditModal from "./UserEditModal";
 
 // TODO: add reset password for already signed in user
 

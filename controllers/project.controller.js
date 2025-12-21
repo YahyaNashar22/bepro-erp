@@ -25,19 +25,9 @@ export const createProject = async (req, res) => {
 
 export const getAllProjects = async (req, res) => {
     try {
-        const { userId } = req.body;
 
-        const user = await User.findById(userId);
-
-        if (!user) return res.status(404).json({ message: "user does not exist" });
-
-        if (user.role === "admin") {
-            const projects = await Project.find().populate(["responsible", "client_id"]).sort({ createdAt: -1 });
-            return res.status(200).json({ message: "fetched successfully", payload: projects });
-        } else {
-            const projects = await Project.find({ responsible: userId }).populate(["responsible", "client_id"]).sort({ createdAt: -1 });
-            return res.status(200).json({ message: "fetched successfully", payload: projects });
-        }
+        const projects = await Project.find().populate(["responsible", "client_id"]).sort({ createdAt: -1 });
+        return res.status(200).json({ message: "fetched successfully", payload: projects });
 
     } catch (error) {
         console.error(error.message);

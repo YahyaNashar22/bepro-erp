@@ -49,42 +49,54 @@ const UserEditModal = ({
       <div className="modal-window flex flex-col items-start justify-between gap-2">
         <h3>Edit User</h3>
         <div className="flex flex-col gap-4 w-full">
-          <input
-            type="text"
-            name="username"
-            placeholder="Username"
-            value={formData.username}
-            onChange={handleChange}
-            className="bg-[#1a1a1a] border border-gray-700 p-2 rounded-md"
-          />
+          <label>
+            username
+            <input
+              type="text"
+              name="username"
+              placeholder="Username"
+              value={formData.username}
+              onChange={handleChange}
+              className="bg-[#1a1a1a] border border-gray-700 p-2 rounded-md"
+            />
+          </label>
 
-          <input
-            type="email"
-            name="email"
-            placeholder="Email (optional)"
-            value={formData.email}
-            onChange={handleChange}
-            className="bg-[#1a1a1a] border border-gray-700 p-2 rounded-md"
-          />
+          <label>
+            email
+            <input
+              type="email"
+              name="email"
+              placeholder="Email (optional)"
+              value={formData.email}
+              onChange={handleChange}
+              className="bg-[#1a1a1a] border border-gray-700 p-2 rounded-md"
+            />
+          </label>
 
-          <input
-            type="text"
-            name="phone"
-            placeholder="Phone (optional)"
-            value={formData.phone}
-            onChange={handleChange}
-            className="bg-[#1a1a1a] border border-gray-700 p-2 rounded-md"
-          />
+          <label>
+            phone
+            <input
+              type="text"
+              name="phone"
+              placeholder="Phone (optional)"
+              value={formData.phone}
+              onChange={handleChange}
+              className="bg-[#1a1a1a] border border-gray-700 p-2 rounded-md"
+            />
+          </label>
 
-          <select
-            name="role"
-            value={formData.role}
-            onChange={handleChange}
-            className="bg-[#1a1a1a] border border-gray-700 p-2 rounded-md"
-          >
-            <option value="user">User</option>
-            <option value="admin">Admin</option>
-          </select>
+          <label>
+            role
+            <select
+              name="role"
+              value={formData.role}
+              onChange={handleChange}
+              className="bg-[#1a1a1a] border border-gray-700 p-2 rounded-md"
+            >
+              <option value="user">User</option>
+              <option value="admin">Admin</option>
+            </select>
+          </label>
         </div>
 
         <div className="flex w-full items-center justify-between mt-4">

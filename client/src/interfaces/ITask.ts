@@ -10,4 +10,5 @@ export interface ITask {
   deadline: Date | null;
   files: string[];
   price: string;
+  status: "pending" | "completed" | "in progress" | "overdue";
 }

@@ -11,6 +11,7 @@ import type { IUser } from "../interfaces/IUser";
 const ProjectForm = () => {
   const [formData, setFormData] = useState<any>({
     name: "",
+    description: "",
     client_id: "",
     responsible: "",
     status: "new",
@@ -128,210 +129,249 @@ const ProjectForm = () => {
       <h2 className="text-2xl font-semibold mb-6">Create Project</h2>
 
       <div className="flex flex-col gap-4">
-        {/* Project Name */}
-        <input
-          type="text"
-          name="name"
-          required
-          placeholder="Project Name"
-          value={formData.name}
-          onChange={handleChange}
-          className="bg-[#1a1a1a] border border-gray-700 p-2 rounded-md"
-        />
+        <label>
+          Name
+          {/* Project Name */}
+          <input
+            type="text"
+            name="name"
+            required
+            placeholder="Project Name"
+            value={formData.name}
+            onChange={handleChange}
+            className="bg-[#1a1a1a] border border-gray-700 p-2 rounded-md"
+          />
+        </label>
+
+        {/* Project Description */}
+        <label>
+          Description
+          <textarea
+            name="description"
+            required
+            placeholder="Project Description"
+            value={formData.description}
+            onChange={handleChange}
+            className="bg-[#1a1a1a] border border-gray-700 p-2 rounded-md"
+          />
+        </label>
 
         {/* Select Client */}
-        <select
-          name="client_id"
-          required
-          value={formData.client_id}
-          onChange={handleChange}
-          className="bg-[#1a1a1a] border border-gray-700 p-2 rounded-md"
-        >
-          <option value="">Select Client</option>
-          {clients.map((client) => (
-            <option key={client._id} value={client._id}>
-              {client.name}
-            </option>
-          ))}
-        </select>
+        <label>
+          Client
+          <select
+            name="client_id"
+            required
+            value={formData.client_id}
+            onChange={handleChange}
+            className="bg-[#1a1a1a] border border-gray-700 p-2 rounded-md"
+          >
+            <option value="">Select Client</option>
+            {clients.map((client) => (
+              <option key={client._id} value={client._id}>
+                {client.name}
+              </option>
+            ))}
+          </select>
+        </label>
 
         {/* Select User */}
-        <select
-          name="responsible"
-          required
-          value={formData.responsible}
-          onChange={handleChange}
-          className="bg-[#1a1a1a] border border-gray-700 p-2 rounded-md"
-        >
-          <option value="">Select Responsible User</option>
-          {users.map((user) => (
-            <option key={user._id} value={user._id}>
-              {user.username}
-            </option>
-          ))}
-        </select>
+        <label>
+          Responsible
+          <select
+            name="responsible"
+            required
+            value={formData.responsible}
+            onChange={handleChange}
+            className="bg-[#1a1a1a] border border-gray-700 p-2 rounded-md"
+          >
+            <option value="">Select Responsible User</option>
+            {users.map((user) => (
+              <option key={user._id} value={user._id}>
+                {user.username}
+              </option>
+            ))}
+          </select>
+        </label>
 
         {/* Project Status */}
-        <select
-          name="status"
-          value={formData.status}
-          onChange={handleChange}
-          className="bg-[#1a1a1a] border border-gray-700 p-2 rounded-md"
-        >
-          {(
-            [
-              "contacted",
-              "quoted",
-              "approved",
-              "declined",
-              "new",
-              "qualified",
-              "converted",
-              "lost",
-              "closed",
-              "pending",
-              "awaiting payment",
-            ] as ProjectStatusEnum[]
-          ).map((s) => (
-            <option key={s} value={s}>
-              {s}
-            </option>
-          ))}
-        </select>
+        <label>
+          Status
+          <select
+            name="status"
+            value={formData.status}
+            onChange={handleChange}
+            className="bg-[#1a1a1a] border border-gray-700 p-2 rounded-md"
+          >
+            {(
+              [
+                "contacted",
+                "quoted",
+                "approved",
+                "declined",
+                "new",
+                "qualified",
+                "converted",
+                "lost",
+                "closed",
+                "pending",
+                "awaiting payment",
+              ] as ProjectStatusEnum[]
+            ).map((s) => (
+              <option key={s} value={s}>
+                {s}
+              </option>
+            ))}
+          </select>
+        </label>
 
         {/* Project Type */}
-        <select
-          name="type"
-          value={formData.type}
-          onChange={handleChange}
-          className="bg-[#1a1a1a] border border-gray-700 p-2 rounded-md"
-        >
-          {(
-            [
-              "sale",
-              "purchase",
-              "rental",
-              "subscription",
-              "service",
-              "consulting",
-              "maintenance",
-              "upgrade",
-              "renewal",
-              "refund",
-              "exchange",
-              "trial",
-              "lead",
-              "follow_up",
-            ] as ProjectType[]
-          ).map((t) => (
-            <option key={t} value={t}>
-              {t}
-            </option>
-          ))}
-        </select>
+        <label>
+          Type
+          <select
+            name="type"
+            value={formData.type}
+            onChange={handleChange}
+            className="bg-[#1a1a1a] border border-gray-700 p-2 rounded-md"
+          >
+            {(
+              [
+                "sale",
+                "purchase",
+                "rental",
+                "subscription",
+                "service",
+                "consulting",
+                "maintenance",
+                "upgrade",
+                "renewal",
+                "refund",
+                "exchange",
+                "trial",
+                "lead",
+                "follow_up",
+              ] as ProjectType[]
+            ).map((t) => (
+              <option key={t} value={t}>
+                {t}
+              </option>
+            ))}
+          </select>
+        </label>
 
         {/* Project Source */}
-        <select
-          name="source"
-          value={formData.source}
-          onChange={handleChange}
-          className="bg-[#1a1a1a] border border-gray-700 p-2 rounded-md"
-        >
-          {(
-            [
-              "not selected",
-              "website",
-              "facebook",
-              "instagram",
-              "tiktok",
-              "google_ads",
-              "referral",
-              "walk_in",
-              "email_campaign",
-              "cold_call",
-              "whatsapp",
-              "linkedin",
-              "partner",
-              "event",
-              "other",
-            ] as ProjectSourceEnum[]
-          ).map((src) => (
-            <option key={src} value={src}>
-              {src}
-            </option>
-          ))}
-        </select>
+        <label>
+          Source
+          <select
+            name="source"
+            value={formData.source}
+            onChange={handleChange}
+            className="bg-[#1a1a1a] border border-gray-700 p-2 rounded-md"
+          >
+            {(
+              [
+                "not selected",
+                "website",
+                "facebook",
+                "instagram",
+                "tiktok",
+                "google_ads",
+                "referral",
+                "walk_in",
+                "email_campaign",
+                "cold_call",
+                "whatsapp",
+                "linkedin",
+                "partner",
+                "event",
+                "other",
+              ] as ProjectSourceEnum[]
+            ).map((src) => (
+              <option key={src} value={src}>
+                {src}
+              </option>
+            ))}
+          </select>
+        </label>
 
         {/* Source Info */}
-        <input
-          type="text"
-          name="source_info"
-          required
-          placeholder="Source Info"
-          value={formData.source_info}
-          onChange={handleChange}
-          className="bg-[#1a1a1a] border border-gray-700 p-2 rounded-md"
-        />
+        <label>
+          Source Info
+          <input
+            type="text"
+            name="source_info"
+            required
+            placeholder="Source Info"
+            value={formData.source_info}
+            onChange={handleChange}
+            className="bg-[#1a1a1a] border border-gray-700 p-2 rounded-md"
+          />
+        </label>
 
         {/* Currency */}
-        <select
-          name="currency"
-          value={formData.currency}
-          onChange={handleChange}
-          className="bg-[#1a1a1a] border border-gray-700 p-2 rounded-md"
-        >
-          {(
-            [
-              "AED",
-              "SAR",
-              "QAR",
-              "KWD",
-              "BHD",
-              "OMR",
-              "EGP",
-              "LYD",
-              "DZD",
-              "TND",
-              "MAD",
-              "SDG",
-              "SOS",
-              "DJF",
-              "IQD",
-              "SYP",
-              "LBP",
-              "YER",
-              "JOD",
-              "USD",
-              "EUR",
-              "GBP",
-              "CAD",
-              "AUD",
-              "NZD",
-              "CHF",
-              "JPY",
-              "CNY",
-              "INR",
-              "TRY",
-              "RUB",
-              "BRL",
-              "MXN",
-              "ZAR",
-            ] as CurrencyEnum[]
-          ).map((c) => (
-            <option key={c} value={c}>
-              {c}
-            </option>
-          ))}
-        </select>
+        <label>
+          Currency
+          <select
+            name="currency"
+            value={formData.currency}
+            onChange={handleChange}
+            className="bg-[#1a1a1a] border border-gray-700 p-2 rounded-md"
+          >
+            {(
+              [
+                "AED",
+                "SAR",
+                "QAR",
+                "KWD",
+                "BHD",
+                "OMR",
+                "EGP",
+                "LYD",
+                "DZD",
+                "TND",
+                "MAD",
+                "SDG",
+                "SOS",
+                "DJF",
+                "IQD",
+                "SYP",
+                "LBP",
+                "YER",
+                "JOD",
+                "USD",
+                "EUR",
+                "GBP",
+                "CAD",
+                "AUD",
+                "NZD",
+                "CHF",
+                "JPY",
+                "CNY",
+                "INR",
+                "TRY",
+                "RUB",
+                "BRL",
+                "MXN",
+                "ZAR",
+              ] as CurrencyEnum[]
+            ).map((c) => (
+              <option key={c} value={c}>
+                {c}
+              </option>
+            ))}
+          </select>
+        </label>
 
         {/* Upload Quotation */}
         <div>
-          <label className="text-sm">Upload Quotation</label>
-          <input
-            type="file"
-            onChange={handleQuotationUpload}
-            className="mt-1 block w-full text-sm"
-          />
+          <label>
+            Upload Quotation
+            <input
+              type="file"
+              onChange={handleQuotationUpload}
+              className="mt-1 block w-full text-sm"
+            />
+          </label>
           {formData.quotation_file && (
             <p className="text-green-400 text-xs mt-1">
               Uploaded: {formData.quotation_file}

@@ -41,25 +41,31 @@ const ClientForm = () => {
       <h2 className="text-2xl font-semibold mb-6">Create Client</h2>
 
       <div className="flex flex-col gap-4">
-        <input
-          type="text"
-          name="name"
-          required
-          placeholder="Client Name"
-          value={formData.name}
-          onChange={handleChange}
-          className="bg-[#1a1a1a] border border-gray-700 p-2 rounded-md"
-        />
+        <label>
+          name
+          <input
+            type="text"
+            name="name"
+            required
+            placeholder="Client Name"
+            value={formData.name}
+            onChange={handleChange}
+            className="bg-[#1a1a1a] border border-gray-700 p-2 rounded-md"
+          />
+        </label>
 
-        <input
-          type="text"
-          name="phone"
-          required
-          placeholder="Phone Number"
-          value={formData.phone}
-          onChange={handleChange}
-          className="bg-[#1a1a1a] border border-gray-700 p-2 rounded-md"
-        />
+        <label>
+          phone
+          <input
+            type="text"
+            name="phone"
+            required
+            placeholder="Phone Number"
+            value={formData.phone}
+            onChange={handleChange}
+            className="bg-[#1a1a1a] border border-gray-700 p-2 rounded-md"
+          />
+        </label>
 
         <input
           type="text"

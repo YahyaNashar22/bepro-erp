@@ -41,51 +41,66 @@ const UserForm = () => {
       <h2 className="text-2xl font-semibold mb-6">Create User</h2>
 
       <div className="flex flex-col gap-4">
-        <input
-          type="text"
-          name="username"
-          placeholder="Username"
-          value={formData.username}
-          onChange={handleChange}
-          className="bg-[#1a1a1a] border border-gray-700 p-2 rounded-md"
-        />
+        <label>
+          username
+          <input
+            type="text"
+            name="username"
+            placeholder="Username"
+            value={formData.username}
+            onChange={handleChange}
+            className="bg-[#1a1a1a] border border-gray-700 p-2 rounded-md"
+          />
+        </label>
 
-        <input
-          type="email"
-          name="email"
-          placeholder="Email (optional)"
-          value={formData.email}
-          onChange={handleChange}
-          className="bg-[#1a1a1a] border border-gray-700 p-2 rounded-md"
-        />
+        <label>
+          email
+          <input
+            type="email"
+            name="email"
+            placeholder="Email (optional)"
+            value={formData.email}
+            onChange={handleChange}
+            className="bg-[#1a1a1a] border border-gray-700 p-2 rounded-md"
+          />
+        </label>
 
-        <input
-          type="text"
-          name="phone"
-          placeholder="Phone (optional)"
-          value={formData.phone}
-          onChange={handleChange}
-          className="bg-[#1a1a1a] border border-gray-700 p-2 rounded-md"
-        />
+        <label>
+          phone
+          <input
+            type="text"
+            name="phone"
+            placeholder="Phone (optional)"
+            value={formData.phone}
+            onChange={handleChange}
+            className="bg-[#1a1a1a] border border-gray-700 p-2 rounded-md"
+          />
+        </label>
 
-        <input
-          type="password"
-          name="password"
-          placeholder="Password"
-          value={formData.password}
-          onChange={handleChange}
-          className="bg-[#1a1a1a] border border-gray-700 p-2 rounded-md"
-        />
+        <label>
+          password
+          <input
+            type="password"
+            name="password"
+            placeholder="Password"
+            value={formData.password}
+            onChange={handleChange}
+            className="bg-[#1a1a1a] border border-gray-700 p-2 rounded-md"
+          />
+        </label>
 
-        <select
-          name="role"
-          value={formData.role}
-          onChange={handleChange}
-          className="bg-[#1a1a1a] border border-gray-700 p-2 rounded-md"
-        >
-          <option value="user">User</option>
-          <option value="admin">Admin</option>
-        </select>
+        <label>
+          role
+          <select
+            name="role"
+            value={formData.role}
+            onChange={handleChange}
+            className="bg-[#1a1a1a] border border-gray-700 p-2 rounded-md"
+          >
+            <option value="user">User</option>
+            <option value="admin">Admin</option>
+          </select>
+        </label>
 
         <button
           disabled={submitting}

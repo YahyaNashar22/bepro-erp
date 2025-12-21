@@ -32,7 +32,7 @@ const SidePanel = () => {
   }, []);
 
   return (
-    <aside className="w-64 h-screen bg-[#1a1a1a] border-r border-gray-700 p-4 flex flex-col">
+    <aside className="w-64 h-full bg-[#1a1a1a] border-r border-gray-700 p-4 flex flex-col">
       <h2 className="text-2xl font-semibold mb-6">Welcome, {user?.username}</h2>
       <hr className="border-0 h-px bg-linear-to-r from-white/0 via-white/40 to-white/0 mb-1" />
       <hr className="border-0 h-px bg-linear-to-r from-white/0 via-white/40 to-white/0 mb-5" />
