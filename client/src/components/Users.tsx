@@ -5,6 +5,7 @@ import type { IUser } from "../interfaces/IUser";
 import Loading from "./Loading";
 import UserDetailsModal from "./UserDetailsModal";
 import UserEditModal from "./UserEditModal";
+import { AxiosError } from "axios";
 
 // TODO: add reset password for already signed in user
 
@@ -34,6 +35,7 @@ const Users = () => {
       setUsers((prev) => prev.filter((u) => u._id !== id));
     } catch (error) {
       console.error(error);
+      if (error instanceof AxiosError) alert(error.response?.data.message);
     }
   };
 

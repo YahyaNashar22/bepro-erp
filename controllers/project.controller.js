@@ -51,7 +51,7 @@ export const editProject = async (req, res) => {
             if (quotation) {
                 deleteFile(project.quotation);
             }
-            const editedProject = await Project.findByIdAndUpdate(projectId, { name, description, type, source, source_info, status, quotation, price, files, currency, responsible, client_id }, { new: true });
+            const editedProject = await Project.findByIdAndUpdate(projectId, { name, description, type, source, source_info, status, quotation, price, files, currency, responsible, client_id }, { new: true, runValidators: true });
 
             io.to(projectId).emit("project_updated", editedProject);
 

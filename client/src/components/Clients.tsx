@@ -4,6 +4,7 @@ import type { IClient } from "../interfaces/IClient";
 import Loading from "./Loading";
 import ClientDetailsModal from "./ClientDetailsModal";
 import ClientEditModal from "./ClientEditModal";
+import { AxiosError } from "axios";
 
 const Clients = () => {
   const [loading, setLoading] = useState(true);
@@ -31,6 +32,7 @@ const Clients = () => {
       setClients((prev) => prev.filter((c) => c._id !== id));
     } catch (error) {
       console.error(error);
+      if (error instanceof AxiosError) alert(error.response?.data.message);
     }
   };
 
@@ -77,7 +79,9 @@ const Clients = () => {
               <div className="flex justify-between items-center mb-2">
                 <div className="flex flex-col gap-2">
                   <p className="text-lg font-medium">{client.name}</p>
-                  <p className="text-sm text-gray-400! italic">{client.company_name}</p>
+                  <p className="text-sm text-gray-400! italic">
+                    {client.company_name}
+                  </p>
                   <p className="text-sm text-gray-400!">{client.phone}</p>
                 </div>
               </div>

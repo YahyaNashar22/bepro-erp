@@ -2,6 +2,8 @@ import bcrypt from "bcryptjs";
 
 import User from "../models/user.model.js"
 import { signAccessToken, signRefreshToken, verifyAccessToken, verifyRefreshToken } from "../utils/jwt.utils.js";
+import Project from "../models/project.model.js";
+import Task from "../models/task.model.js";
 
 // create user 
 export const createUser = async (req, res) => {
@@ -207,9 +209,17 @@ export const deleteUser = async (req, res) => {
     try {
         const { id } = req.params;
 
-        const user = await User.findByIdAndDelete(id);
+        const user = await User.findById(id);
         if (!user) return res.status(404).json({ message: "user account not found" });
 
+        const relatedProjects = await Project.find({ responsible: id });
+        const relatedTasks = await Task.find({ assignee: id });
+
+        if (relatedProjects.length > 0 || relatedTasks.length > 0) {
+            return res.status(400).json({ message: "Can't delete user, they have related projects or tasks" })
+        }
+
+        await User.findByIdAndDelete(id);
 
         return res.status(200).json({
             message: "user deleted",

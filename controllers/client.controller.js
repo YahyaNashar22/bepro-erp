@@ -1,6 +1,7 @@
 import { io } from "../index.js";
 
 import Client from "../models/client.model.js";
+import Project from "../models/project.model.js";
 import User from "../models/user.model.js";
 
 
@@ -68,10 +69,16 @@ export const deleteClient = async (req, res) => {
     try {
         const { clientId } = req.params;
 
+
         const client = await Client.findById(clientId);
 
         if (!client) return res.status(404).json({ message: "client does not exist" });
 
+        const relatedProjects = await Project.find({ client_id: clientId });
+
+        if (relatedProjects.length > 0) {
+            return res.status(400).json({ message: "Can't delete client, they have related projects" })
+        }
 
         const deletedClient = await Client.findByIdAndDelete(clientId);
 

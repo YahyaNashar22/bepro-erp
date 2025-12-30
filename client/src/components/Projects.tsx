@@ -126,7 +126,11 @@ const Projects = () => {
         </ul>
       )}
       {projectEditModal && (
-        <ProjectEditModal project={selectedProject!} onClose={closeEditModal} />
+        <ProjectEditModal
+          project={selectedProject!}
+          onClose={closeEditModal}
+          fetchProject={handleFetch}
+        />
       )}
     </div>
   );

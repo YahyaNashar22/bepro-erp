@@ -14,11 +14,12 @@ import { AxiosError } from "axios";
 const ProjectEditModal = ({
   project,
   onClose,
+  fetchProject
 }: {
   project: IProject;
   onClose: () => void;
+  fetchProject: () => void;
 }) => {
-  console.log("project: ", project);
   const { user } = useAuth();
   const [formData, setFormData] = useState({
     projectId: project._id,
@@ -109,6 +110,7 @@ const ProjectEditModal = ({
     setSubmitting(true);
     try {
       await api.patch("/project/edit", formData);
+      fetchProject();
       onClose();
     } catch (error) {
       console.error(error);

@@ -8,7 +8,7 @@ interface TaskCreateModalProps {
     description: string;
     deadline: string;
     price: string;
-    assignee: string;
+    assignee: string | null;
   };
   setTaskForm: Dispatch<
     SetStateAction<{
@@ -16,7 +16,7 @@ interface TaskCreateModalProps {
       description: string;
       deadline: string;
       price: string;
-      assignee: string;
+      assignee: string | null;
     }>
   >;
   setOpenModal: Dispatch<SetStateAction<boolean>>;
@@ -104,7 +104,7 @@ const TaskCreateModal = ({
             Assignee
             <select
               name="assignee"
-              value={taskForm.assignee}
+              value={taskForm?.assignee ?? ""}
               onChange={(e) =>
                 setTaskForm({ ...taskForm, assignee: e.target.value })
               }

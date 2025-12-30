@@ -36,12 +36,18 @@ const ProjectViewer = () => {
   const [selectedDate, setSelectedDate] = useState<string>("");
 
   const [openModal, setOpenModal] = useState(false);
-  const [taskForm, setTaskForm] = useState({
+  const [taskForm, setTaskForm] = useState<{
+    name: string;
+    description: string;
+    deadline: string;
+    price: string;
+    assignee: string | null;
+  }>({
     name: "",
     description: "",
     deadline: "",
     price: "",
-    assignee: "",
+    assignee: null,
   });
 
   const openEditModal = (task: ITask) => {
@@ -67,8 +73,10 @@ const ProjectViewer = () => {
         description: "",
         deadline: "",
         price: "",
-        assignee: "",
+        assignee: null,
       });
+
+      fetchTasks();
     } catch (error) {
       console.error(error);
     }
@@ -91,7 +99,7 @@ const ProjectViewer = () => {
     setTasksLoading(true);
 
     try {
-      const response = await api.post("/task/all", { projectId });
+      const response = await api.post("/task/all", { project_id: projectId });
       setTasks(response.data.payload);
     } catch (error) {
       console.log(error);
@@ -117,25 +125,6 @@ const ProjectViewer = () => {
   useEffect(() => {
     if (project?._id) fetchTasks();
   }, [project]);
-
-  useEffect(() => {
-    const onTaskCreated = () => fetchTasks();
-    const onTaskUpdated = () => fetchTasks();
-    const onTaskDeleted = () => fetchTasks();
-    const onProjectEdited = () => fetchProject();
-
-    socket.on("task_created", onTaskCreated);
-    socket.on("task_updated", onTaskUpdated);
-    socket.on("task_deleted", onTaskDeleted);
-    socket.on("project_updated", onProjectEdited);
-
-    return () => {
-      socket.off("task_created", onTaskCreated);
-      socket.off("task_updated", onTaskUpdated);
-      socket.off("task_deleted", onTaskDeleted);
-      socket.off("project_updated", onProjectEdited);
-    };
-  }, [projectId]);
 
   const filteredTasks = useMemo(() => {
     return tasks
@@ -195,6 +184,7 @@ const ProjectViewer = () => {
           <button onClick={() => setOpenModal(true)}>➕ Create Task</button>
           <button
             onClick={() => {
+              console.log(project);
               if (
                 project?.responsible._id !== user?._id &&
                 user?.role !== "admin"
@@ -274,13 +264,18 @@ const ProjectViewer = () => {
       {/* ------------ EDIT MODAL ------------ */}
 
       {taskEditModal && (
-        <TaskEditModal task={selectedTask!} onClose={closeEditModal} />
+        <TaskEditModal
+          task={selectedTask!}
+          onClose={closeEditModal}
+          fetchTasks={fetchTasks}
+        />
       )}
 
       {editProjectModal && (
         <ProjectEditModal
           project={project!}
           onClose={() => setEditProjectModal(false)}
+          fetchProject={fetchProject}
         />
       )}
     </div>

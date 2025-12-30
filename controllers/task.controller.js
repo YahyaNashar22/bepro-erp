@@ -24,7 +24,10 @@ export const createTask = async (req, res) => {
 export const getAllTasks = async (req, res) => {
     const { project_id } = req.body;
     const query = {};
-    if (project_id) query.project_id;
+    if (project_id) {
+        query.project_id = project_id;
+    }
+
     try {
 
         const tasks = await Task.find(query).populate(['project_id', 'assignee']).sort({ createdAt: -1 });
@@ -45,10 +48,9 @@ export const editTask = async (req, res) => {
 
         if (!task) return res.status(404).json({ message: "task does not exist" });
 
-        const editedTask = await Task.findByIdAndUpdate(taskId, { taskId, name, description, assignee, project_id, deadline, files, price, status }, { new: true });
+        const editedTask = await Task.findByIdAndUpdate(taskId, { taskId, name, description, assignee, project_id, deadline, files, price, status }, { new: true, runValidators: true });
 
         io.to(editedTask.project_id.toString()).emit("task_updated", editedTask);
-        console.log("emitted to :", editedTask.project_id.toString());
 
 
         return res.status(200).json({ message: "edited successfully", payload: editedTask });

@@ -16,9 +16,11 @@ type TaskForm = {
 const TaskEditModal = ({
   task,
   onClose,
+  fetchTasks,
 }: {
   task: ITask;
   onClose: () => void;
+  fetchTasks: () => void;
 }) => {
   const [users, setUsers] = useState<IUser[]>([]);
   const [loadingUsers, setLoadingUsers] = useState(true);
@@ -43,7 +45,7 @@ const TaskEditModal = ({
     name: task.name,
     description: task.description,
     deadline: task.deadline
-      ? new Date(task.deadline).toISOString().slice(0, 16)
+      ? new Date(task.deadline)?.toISOString().slice(0, 16)
       : "",
     price: task.price,
     assignee: task.assignee?._id ?? "",
@@ -61,6 +63,7 @@ const TaskEditModal = ({
         deadline: formData.deadline ? new Date(formData.deadline) : null,
         assignee: formData.assignee === "" ? null : formData.assignee,
       });
+      fetchTasks();
       onClose();
     } catch (error) {
       console.error(error);
@@ -71,6 +74,7 @@ const TaskEditModal = ({
 
   const handleDeleteTask = async () => {
     await api.delete("/task/delete/" + task._id);
+    fetchTasks();
     onClose();
   };
 
@@ -108,7 +112,11 @@ const TaskEditModal = ({
             <input
               type="date"
               className="border w-full px-3 py-2 rounded"
-              value= {new Date(formData.deadline).toISOString().split("T")[0]}
+              value={
+                formData.deadline
+                  ? new Date(formData.deadline).toISOString().split("T")[0]
+                  : "no deadline"
+              }
               onChange={(e) =>
                 setFormData({ ...formData, deadline: e.target.value })
               }
